@@ -1,0 +1,54 @@
+
+**EARLY DRAFT FOR DISCUSSION**
+
+## Basic Design Principles
+* identical functionality = 1 single function
+* very similar functionality = 1 single function with a few options (e.g. type="a")
+* all required pieces have to be inputs into the function
+* store outputs from each function in a list object that can be used in the next step
+
+## Planned Structure
+
+### Overview
+1. Prepare the data: **prepData(input="datafile")**
+2. Fit a forecast:  **fitFC(model= "Some Model", data = *data.obj*, settings = "list")**
+3. Do diagnostics - Single FC:  **diagFC(fitted.obj,plots= "option")**
+4. Do retrospective:  **retroFC(model= "Some Model", data = *data.obj*, settings = "list")**
+5. Generate report - Single FC: **reportFC(1 fitted object, target folder)**
+6. Do model comparisons: **compareFC()**
+7. Generate report - model comp & all indiv rep:  **reportFC(list of 2+ fitted objects,target folder)**
+
+### prepData()
+* combine current functions *datalist.pre()* and *datalist()*
+* need to verify that all the current variations are identical
+* OUTPUT = list object with 1 data table for each age class
+
+### fitFC()
+* subroutines for each model type
+* OUTPUT: same core components for all model types (e.g. FC, fitted values, ?other?), plus some extra as needed (e.g. time series of alphas from Kalman filter model)
+
+### diagFC()
+* some standard plots and tables
+* additional diagnostics for some model types
+
+
+### retroFC()
+* notes
+
+### compareFC()
+* notes
+
+### reportFC()
+* for now, this will call the old report scripts for the existing models, and new markdown-based reports for the new models
+* for the markdown reports, the following approach:
+   * generate all the plots as png files and all the tables as csv files, then store in the target folder
+   * then compile the report:  Rmarkdown -> knitr -> pandoc -> word document
+* benefits:
+   * no JAVA needed
+   * have all the pieces even if the report crashes for some reason
+
+
+
+
+
+
