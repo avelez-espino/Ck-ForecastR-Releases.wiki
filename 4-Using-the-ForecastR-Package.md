@@ -11,8 +11,8 @@
 ### Helper Functions
 |Function |	What it does|
 | -- | -- |
-|plotDistr()	|a|
-|plorModelFit  |a|
+|plotDistr()	| custom plot of forecast distributions (half boxplot / half violin plot)|
+|plorModelFit  | diagnostic plots (e.g. residual patterns, qqnorm plots) |
 
 
 ### Examples
