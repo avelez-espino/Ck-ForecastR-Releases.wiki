@@ -34,9 +34,33 @@ Fit a model and calculate a forecast
 > sample.fit.arima <- fitModel(model= "TimeSeriesArima", data = sample.dat$data, settings = 
 > list(BoxCox=FALSE),tracing=FALSE)
 
-> calcFC(fit.obj= sample.fit.arima,data = sample.dat$data, fc.yr= 2018,  
+> fc.out <- calcFC(fit.obj= sample.fit.arima,data = sample.dat$data, fc.yr= 2018,  
 >		 settings = list(BoxCox=FALSE), tracing=TRUE)	
 
+
+### Run Multiple Forecasts and Compare their Performance
+Read in the data
+> data.use <- read.csv("../inst/extdata/SampleFile_WithAge.csv")  # read in raw data
+
+> settings.use <- list(Naive1 = list(model.type="Naive",settings=list(avg.yrs=1)),
+>				Naive3 = list(model.type="Naive",settings=list(avg.yrs=3)),
+>				Naive5 = list(model.type="Naive",settings=list(avg.yrs=5)),
+>				SibRegSimple = list(model.type="SibRegSimple",settings=NULL),
+>				SibRegLogPower =  list(model.type="SibRegLogPower",settings=NULL),
+>				SibRegKalman =  list(model.type="SibRegKalman",settings=NULL),
+>				TimeSeriesArimaBC = list(model.type="TimeSeriesArima",settings=list(BoxCox=TRUE)),
+>				TimeSeriesArimaNoBC = list(model.type="TimeSeriesArima",settings=list(BoxCox=FALSE)),
+>				TimeSeriesExpSmoothBC = list(model.type="TimeSeriesExpSmooth",settings=list(BoxCox=TRUE)),
+>				TimeSeriesExpSmoothNoBC = list(model.type="TimeSeriesExpSmooth",settings=list(BoxCox=FALSE))
+>				)
+
+
+
+
+
+multiresults.retro <- multiFC(data.file=data.use,settings.list=settings.use,
+						do.retro=TRUE,do.boot=FALSE,out.type="short",
+						retro.min.yrs=15,tracing=FALSE)
 
 
 
