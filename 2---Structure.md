@@ -6,12 +6,10 @@
 * store outputs from each function in a list object that can be used in the next step
 
 ## Why use a package structure?
-
-*MF to include details*
-
-* benefit of using "package-like structure"
-* high-level overview of how things had to be rearranged
-* summary of "removing environments" (why we decided to do this, how its being done)
+Releasing forecastR as a package has several benefits:
+* the functionality is documented with a regular structure.
+* code is controlled in a manner that prevents accidental breakage by users.
+* updates are easily rolled out and the user will not have conflicting code versions (as may occur if relying on scripts).
 
 
 
