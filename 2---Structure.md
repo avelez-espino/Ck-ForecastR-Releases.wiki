@@ -22,8 +22,10 @@
 Source the code
 > source("../R/3c_HelperFunctions_ModelSetup.R")
 > source.modules("../R/")
-Read in a data file
+
+Read in a data file and prepare the data for *ForecastR*
 > samplefile.withage <- read.csv("../inst/extdata/SampleFile_WithAge.csv")
+> sample.dat <-  prepData(samplefile.withage,out.labels="v2")
 
 
 
