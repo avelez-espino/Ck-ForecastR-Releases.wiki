@@ -1,5 +1,22 @@
+### Key Functions
+|Function |	What it does|
+| -- | -- |
+|prepData()	|a|
+|fitModel()	|a|
+|calcFC()	|a|
+|multiFC()	|a|
+|rankModels()	|a|
+|doBoot()	|a|
 
-### Do a Single Forecast
+### Helper Functions
+|Function |	What it does|
+| -- | -- |
+|plotDistr()	|a|
+|plorModelFit  |a|
+
+
+### Examples
+#### Do a Single Forecast
 Source the code
 > source("../R/3c_HelperFunctions_ModelSetup.R")
 
@@ -19,7 +36,7 @@ Fit a model and calculate a forecast
 >		 settings = list(BoxCox=FALSE), tracing=TRUE)	
 
 
-### Run Multiple Forecasts and Compare their Performance
+#### Run Multiple Forecasts and Compare their Performance
 Read in the data
 > data.use <- read.csv("../inst/extdata/SampleFile_WithAge.csv")  # read in raw data
 
