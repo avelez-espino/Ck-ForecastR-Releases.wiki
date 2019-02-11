@@ -8,7 +8,6 @@
 * all required pieces have to be inputs into the function
 * store outputs from each function in a list object that can be used in the next step
 
-
 ## Why use a package structure?
 
 *MF to include details*
@@ -16,6 +15,19 @@
 * benefit of using "package-like structure"
 * high-level overview of how things had to be rearranged
 * summary of "removing environments" (why we decided to do this, how its being done)
+
+## Package Illustration
+
+### Do a Single Forecast
+
+> source("../R/3c_HelperFunctions_ModelSetup.R")
+> source.modules("../R/")
+> # read in data
+> samplefile.withage <- read.csv("../inst/extdata/SampleFile_WithAge.csv")
+
+
+
+
 
 ## Planned Package Components
 
