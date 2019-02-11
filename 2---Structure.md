@@ -61,7 +61,9 @@ Run all these forecasts and do retrospective test for each
 >						retro.min.yrs=15,tracing=FALSE)
 
 Do the ranking (using the first of the alternative retrospective summaries)
+
 > pm.array.use <- multiresults.retro$retro.pm[[1]]
+
 > ranking.out <- rankModels(dat = pm.array.use,columnToRank=ranking.pm.use, relative.bol=TRUE)
 
 ## Key Functions
