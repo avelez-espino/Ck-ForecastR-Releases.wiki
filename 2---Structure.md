@@ -55,57 +55,15 @@ Read in the data
 >				)
 
 
+Run all these forecasts and do retrospective test for each
+> multiresults.retro <- multiFC(data.file=data.use,settings.list=settings.use,
+>						do.retro=TRUE,do.boot=FALSE,out.type="short",
+>						retro.min.yrs=15,tracing=FALSE)
 
+Do the ranking (using the first of the alternative retrospective summaries)
+> pm.array.use <- multiresults.retro$retro.pm[[1]]
+> ranking.out <- rankModels(dat = pm.array.use,columnToRank=ranking.pm.use, relative.bol=TRUE)
 
-
-multiresults.retro <- multiFC(data.file=data.use,settings.list=settings.use,
-						do.retro=TRUE,do.boot=FALSE,out.type="short",
-						retro.min.yrs=15,tracing=FALSE)
-
-
-
-## Planned Package Components
-
-### Overview
-1. Prepare the data: **prepData(input="datafile")**
-2. Fit a forecast:  **fitFC(model= "Some Model", data = *data.obj*, settings = "list")**
-3. Do diagnostics - Single FC:  **diagFC(fitted.obj,plots= "option")**
-4. Do retrospective:  **retroFC(model= "Some Model", data = *data.obj*, settings = "list")**
-5. Generate report - Single FC: **reportFC(1 fitted object, target folder)**
-6. Do model comparisons: **compareFC()**
-7. Generate report - model comp & all indiv rep:  **reportFC(list of 2+ fitted objects,target folder)**
-
-### prepData()
-* combine current functions *datalist.pre()* and *datalist()*
-* need to verify that all the current variations are identical
-* OUTPUT = list object with 1 data table for each age class
-
-### fitFC()
-* subroutines for each model type
-* OUTPUT: same core components for all model types (e.g. FC, fitted values, ?other?), plus some extra as needed (e.g. time series of alphas from Kalman filter model)
-
-### diagFC()
-* some standard plots and tables
-* additional diagnostics for some model types
-
-
-### retroFC()
-* notes
-
-### compareFC()
-* notes
-
-### reportFC()
-* for now, this will call the old report scripts for the existing models, and new markdown-based reports for the new models
-* for the markdown reports, the following approach:
-   * generate all the plots as png files and all the tables as csv files, then store in the target folder
-   * then compile the report:  Rmarkdown -> knitr -> pandoc -> word document
-* benefits:
-   * no JAVA needed
-   * have all the pieces even if the report crashes for some reason
-
-
-
-
+## Key Functions
 
 
