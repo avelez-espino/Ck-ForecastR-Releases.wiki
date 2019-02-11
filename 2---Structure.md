@@ -7,9 +7,12 @@
 
 ## Why use a package structure?
 Releasing forecastR as a package has several benefits:
+* user has the option to generate forecasts and associated output with command line calls in R.
+* guarantee that forecasts will be run using same code that the Shiny app utilizes.
 * the functionality is documented with a regular structure.
 * code is controlled in a manner that prevents accidental breakage by users.
-* updates are easily rolled out and the user will not have conflicting code versions (as may occur if relying on scripts).
+* code updates are easily rolled out and the user will not have conflicting code versions (as may occur if relying on scripts).
+* ease of integration with Shiny app.
 
 
 
