@@ -29,6 +29,13 @@ Read in a data file and prepare the data for *ForecastR*
 
 > sample.dat <-  prepData(samplefile.withage,out.labels="v2")
 
+Fit a model and calculate a forecast
+
+> sample.fit.arima <- fitModel(model= "TimeSeriesArima", data = sample.dat$data, settings = 
+> list(BoxCox=FALSE),tracing=FALSE)
+
+> calcFC(fit.obj= sample.fit.arima,data = sample.dat$data, fc.yr= 2018,  
+>		 settings = list(BoxCox=FALSE), tracing=TRUE)	
 
 
 
