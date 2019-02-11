@@ -19,10 +19,10 @@
 ## Package Illustration
 
 ### Do a Single Forecast
-
+Source the code
 > source("../R/3c_HelperFunctions_ModelSetup.R")
 > source.modules("../R/")
-> # read in data
+Read in a data file
 > samplefile.withage <- read.csv("../inst/extdata/SampleFile_WithAge.csv")
 
 
