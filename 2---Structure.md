@@ -14,6 +14,28 @@ Releasing forecastR as a package has several benefits:
 * code updates are easily rolled out and the user will not have conflicting code versions (as may occur if relying on scripts).
 * ease of integration with Shiny app.
 
+## Using the Package to Streamline Workflow (*For R Users*)
+The package contains code for fitting alternative models, calculating forecasts, and creating diagnostic plots. Users familiar with R can set up efficient custom scripts. For example, loop through a large number of input files (stocks), and  for each input file:
+- apply a standard set of models,
+- compare their performance,
+- do the model ranking, and 
+- present a forecast based on the best model. 
+
+See sample code [here](https://github.com/avelez-espino/Ck-ForecastR-Releases/wiki/4-Using-the-ForecastR-Package))
+
+## Using the App to Explore Model Settings (*For Everybody*)
+The App is an interface to the functions in the package, letting users load in an input file, then:
+- explore individual models and alternative assumptions (e.g. see how the forecast change when including/excluding the BoxCox transformation for time series models)
+- Compare the retrospective performance of alternative models
+- save individual result tables as *.csv files
+- print diagnostic plots
+- generate various reports (pdf or word)
+
+
+For detailed instructions, see the [App Wiki Page](https://github.com/avelez-espino/Ck-ForecastR-Releases/wiki/3-Using-the-ForecastR-App)
+
+
+
 
 
 
