@@ -44,11 +44,12 @@ Fit a model and calculate a forecast
 ```
 
 #### Run Multiple Forecasts and Compare their Performance
-
 ```
 > # read in the data
 > data.use <- read.csv("../inst/extdata/SampleFile_WithAge.csv")  # read in raw data
-> # specify the models
+```
+specify the models
+```
 > settings.use <- list(Naive1 = list(model.type="Naive",settings=list(avg.yrs=1)),
 >				Naive3 = list(model.type="Naive",settings=list(avg.yrs=3)),
 >				Naive5 = list(model.type="Naive",settings=list(avg.yrs=5)),
@@ -60,13 +61,15 @@ Fit a model and calculate a forecast
 >				TimeSeriesExpSmoothBC = list(model.type="TimeSeriesExpSmooth",settings=list(BoxCox=TRUE)),
 >				TimeSeriesExpSmoothNoBC = list(model.type="TimeSeriesExpSmooth",settings=list(BoxCox=FALSE))
 >				)
-
-> # Run all these forecasts and do retrospective test for each
+```
+Run all these forecasts and do retrospective test for each
+```
 > multiresults.retro <- multiFC(data.file=data.use,settings.list=settings.use,
 >						do.retro=TRUE,do.boot=FALSE,out.type="short",
 >						retro.min.yrs=15,tracing=FALSE)
-
-> # Do the ranking (using the first of the alternative retrospective summaries)
+```
+Do the ranking (using the first of the alternative retrospective summaries)
+```
 > pm.array.use <- multiresults.retro$retro.pm[[1]]
 > ranking.out <- rankModels(dat = pm.array.use,columnToRank=ranking.pm.use, relative.bol=TRUE)
 ```
