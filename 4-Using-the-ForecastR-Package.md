@@ -45,7 +45,7 @@ Fit a model and calculate a forecast
 
 #### Run Multiple Forecasts and Compare their Performance
 ```
-> # read in the data
+read in the data
 > data.use <- read.csv("../inst/extdata/SampleFile_WithAge.csv")  # read in raw data
 ```
 specify the models
