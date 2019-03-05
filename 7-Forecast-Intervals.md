@@ -3,11 +3,11 @@
 
 ForecastR currently includes 3 alternative methods for estimating forecast intervals.
 
-| **Method**     | **Description** |  **Options**  |
+| **Method**     | **Description** |  **Variations**  |
 | -- | -- | -- |
 | Bootstrap |  create variations of the time series, then calculate the FC for each   |    *stl* (loess) and *me* (max entropy)                 |
-| Prediction     | sampling ?residuals?, then re-fitting the regression for each, and calculating the forecast from that | *stl?* calcPredictionPDF() is fundamentally different from bootstrapping the time series |
-| Retrospective        | same as for time series (*discuss!) |   same as for time series (*discuss!)     |
+| Prediction     | calculate upper and lower prediction bounds using the built-in prediction functions, then generate a sample | - |
+| Retrospective        |  generate a normal fit to the log resids from the retrospective, then generate a trimmed sample | - |     
 
 
 ## Calculation Details
