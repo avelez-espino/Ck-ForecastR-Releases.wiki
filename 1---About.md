@@ -6,7 +6,7 @@ Vélez-Espino, L.A., Parken, C.K., Clemons, E.R., Peterson, R., and Ryding, K. 2
 
 **Final Report**
 
-Vélez-Espino, L.A., Parken, C.K., Clemons, E.R., Peterson, R., Ryding, K., Folkes, M., and Pestal, G. (In Prep). ForecastR: an R package to automate procedures for forecasting of salmonid terminal run and escapement. Final Report submitted to the Southern Boundary Restoration and Enhancement Fund, Pacific Salmon Commission, Vancouver BC.
+Vélez-Espino, L.A., Parken, C.K., Clemons, E.R., Peterson, R., Ryding, K., Folkes, M., and Pestal, G. (In Prep). ForecastR: tools to automate procedures for forecasting of salmonid terminal run and escapement. Final Report submitted to the Southern Boundary Restoration and Enhancement Fund, Pacific Salmon Commission, Vancouver BC.
 [Available Online](https://www.psc.org/publications/fund-backgrounders-final-reports/#453-information-1501025108)
 
 ### Project Overview
