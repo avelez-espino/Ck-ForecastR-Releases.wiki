@@ -47,9 +47,9 @@ Note: Another approach is to get residuals from a *jackknife* test (i.e. drop a 
 
 ### Retrospective Performance
 * Output from the module *doRetro()* includes three summary tables with performance measures from the dynamic retrospective:
-   * *$retro.pm.all.constantyrs*: for each age class, use as many retrospective years as possible (i.e more for younger ages), *but keep the number of years used to fit the model constant* (e.g. use the first 20yrs for each age class to predict the 21st year). **option = "retro1"**
-   * *$retro.pm.all.varyrs*: for each age class, use as many retrospective years as possible (i.e more for younger ages), *but vary the number of years used to fit the model* (e.g. use data up to 2005 to predict 2006 for each age class, regardless of how many obs are available to fit the model.**option = "retro2"**
-   * *$retro.pm.bal*: balanced output, using the same retrospective years for all age classes and the total.**option = "retro3"** 
+   * *$retro.pm.all.constantyrs*: for each age class, use as many retrospective years as possible (i.e more for younger ages), *but keep the number of years used to fit the model constant* (e.g. use the first 20yrs for each age class to predict the 21st year). 
+   * *$retro.pm.all.varyrs*: for each age class, use as many retrospective years as possible (i.e more for younger ages), *but vary the number of years used to fit the model* (e.g. use data up to 2005 to predict 2006 for each age class, regardless of how many obs are available to fit the model.
+   * *$retro.pm.bal*: balanced output, using the same retrospective years for all age classes and the total.
 
 
 **INCLUDE A DIAGRAM**
