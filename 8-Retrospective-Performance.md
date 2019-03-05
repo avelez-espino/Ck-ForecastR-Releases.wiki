@@ -8,7 +8,8 @@ The basic approach is the same for all the variations currently used in *Forecas
 * calculate summary performance measures (e.g. root means square error of the residuals)
 
 However, there are many different ways of getting a set of residuals.
-The sections below map out the variations and establish a terminology for our use within this project.
+The wiki page maps out the variations and establishes a terminology for our use within this project.
+The next page describes how the retrospective performance measures are used for model ranking.
 
 Note that there is a whole other family of performance measures based on *loglikelihood* (e.g. [AIC/BIC](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/AIC.html)). These could be calculated for some of the models (e.g. the linear regression fits used for the various sibling regressions), but are not comparable across model fits using different data (e.g. different ARIMA models). For an overview see [Hyndman's comments](https://robjhyndman.com/hyndsight/aic/).
 ForecastR is fitting different models across age classes, and also calculating performance for the total forecast, so performance measures based on likelihood would (a) not be available for all the forecast components and (b) not comparable across all models.
@@ -24,13 +25,6 @@ In all cases: *Resid = Est-Obs*
 |MAPE |  Mean Absolute Error | *Sum(Abs(Resid)/Obs)/n* | TBI|  
 |MASE | Mean Absolute Scaled Error | *TBI* | TBI|  
 |RMSE | Root Mean Square Error  |  *Sqrt( sum(resid^2)/n )* | TBI|
-
-
-## Model Ranking
-* Uses one of the performance measures, or some aggregate index
-* Done by age class, or for the total forecast.
-* Details TBI
-
 
 
 ## Fundamental Variations in Residual Calculation
