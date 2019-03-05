@@ -23,6 +23,11 @@
 
 
 ### Examples
+
+Here are some basic illustrations. For a more detailed set of worked examples, check out
+the [Demo Script](https://github.com/avelez-espino/Ck-ForecastR-Releases/blob/master/1_DEMO_SCRIPT.R).
+
+
 #### Do a Single Forecast
 Source the code
 ```
