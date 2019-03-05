@@ -51,7 +51,22 @@ Note: Another approach is to get residuals from a *jackknife* test (i.e. drop a 
    * *$retro.pm.all.varyrs*: for each age class, use as many retrospective years as possible (i.e more for younger ages), *but vary the number of years used to fit the model* (e.g. use data up to 2005 to predict 2006 for each age class, regardless of how many obs are available to fit the model.
    * *$retro.pm.bal*: balanced output, using the same retrospective years for all age classes and the total.
 
+**Illustration**
 
-**INCLUDE A DIAGRAM**
+  | Age 3 | Age 4 | Age 5 | Age 6 | Total
+-- | -- | -- | -- | -- | --
+FC2005 | 1637.667 | -987 | 421 | 303.8428 | 1375.509
+FC2006 | 1165.313 | -1386 | -5755 | -47.4615 | -6023.15
+FC2007 | -308 | 4327 | 6348 | 645.9286 | 11012.93
+FC2008 | -1112 | -905 | 3003 | 558.8667 | 1544.867
+FC2009 | 372.7784 | -2978 | -1784 | 1123.236 | -3265.99
+FC2010 | 359.6634 | 1931 | -1342 | 599.2353 | 1547.899
+FC2011 | 991.7833 | -563 | 1304 | 897.5608 | 2630.344
+FC2012 | -803.97 | 2086.613 | 1500 | 302.5247 | 3085.168
+FC2013 | -3174.03 | -7987.28 | -4384 | 706.2606 | -14839.1
+FC2014 | 131.7582 | 2071.372 | -2326.57 | -1042 | -1165.44
+FC2015 | -5539.49 | -20290.6 | -4066 | 718.2398 | -29177.8
+FC2016 | 392.1376 | 3440.142 | 3907 | 306.0794 | 8045.359
+FC2017 | 1325.856 | 4684.476 | 4374.246 | 271.614 | 10656.19
 
 
