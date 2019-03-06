@@ -10,10 +10,50 @@ Code Note: All these calculations are implemented in *R/Module_Sub_EstimationFun
 ### Naive Models
 
 #### Model Fit
-For Naive model covering mean of *n* years ("Naiven*), calculate the running n-year average to get fitted values, and store the n filter weights as coefficients. For example, for Naive5 the weights are c(1/5,1/5,1/5,1/5,1/5). The running average calculation is implemented using the *filter()* from the *stats* package which is part of base R.
+For Naive model covering mean of *n* years (*Naive-n*), calculate the running n-year average to get fitted values, and store the n filter weights as coefficients. For example, for Naive5 the weights are c(1/5,1/5,1/5,1/5,1/5). The running average calculation is implemented using the *filter()* from the *stats* package which is part of base R.
 
 ```
-> rng.avg.vals <- stats::filter(data.use, filter=rep(1/avg.yrs,avg.yrs),side=1) # side = 1 means "past-looking rng avg"
+rng.avg.vals <- stats::filter(data.use, filter=rep(1/avg.yrs,avg.yrs),side=1) # side = 1 means "past-looking rng avg"
 ```
 
 #### Point Forecast and 80% Intervals
+
+For point forecast, apply the filter weights to the last n obs.
+Simple lower and upper prediction intervals are calculated (for now) as
+* For Naive2+, use the min and max of the values used for the mean
+* For Naive1, use +- 50%
+
+A more appropriate approach for calculation intervals is to use the retrospective residuals, but this is implemented as a separate option.
+
+
+### Sibling Regressions: Simple and LogPower
+
+Sibling regressions are implemented using the linear model function *lm()* in base R. The only differences between the simple and logpower sibling regressions are:
+* regression formula fed into the call to *lm()*
+* bias correction applied during back-conversion from log-transformed data in the logpower sib reg.
+
+#### Model Fit
+
+
+```
+For SibRegSimple
+sibreg.formula <-  paste(names(model.data)[1], " ~ -1 + ",names(model.data)[2])
+model.fit <- lm.fit(formula.use = sibreg.formula ,data.use=model.data)
+
+For SibRegLogPower
+logpower.formula <-  paste("log(",names(model.data)[1], ") ~ 1 + log(",names(model.data)[2],")")   # +1
+model.fit <- lm.fit(formula.use = logpower.formula ,data.use=model.data)
+```
+
+
+
+
+
+
+
+#### Point Forecast and 80% Intervals
+
+For SibRegSimple
+```
+pt.fc <- predict.lm(fit.obj,newdata = data, interval= "prediction", level=0.8 )
+```
