@@ -20,7 +20,7 @@ The current phase of the ForecastR project produced the *forecastR_phase4* relea
 ### Timelines
 * Project Start: April 1, 2018
 * Project Completion: March 30, 2019
-* Release of *forecastR_phase4*: February 15, 2019
+* First forecastR Release: February 15, 2019
 
 
 ### Contributors
