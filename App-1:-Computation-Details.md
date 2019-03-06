@@ -20,7 +20,7 @@ rng.avg.vals <- stats::filter(data.use, filter=rep(1/avg.yrs,avg.yrs),side=1) # 
 
 For point forecast, apply the filter weights to the last n obs.
 Simple lower and upper prediction intervals are calculated (for now) as
-* For Naive2+, use the min and max of the values used for the mean
+* For Naive2+, use 10th and 90th percentiles
 * For Naive1, use +- 50%
 
 A more appropriate approach for calculation intervals is to use the retrospective residuals, but this is implemented as a separate option.
