@@ -46,14 +46,91 @@ model.fit <- lm.fit(formula.use = logpower.formula ,data.use=model.data)
 ```
 
 
+#### Point Forecast and 80% Intervals
 
+
+```
+For SibRegSimple
+pt.fc <- predict.lm(fit.obj,newdata = data, interval= "prediction", level=0.8 )
+
+For SibRegLogPower
+pt.fc.raw <- predict.lm(fit.obj,newdata = data , interval= "prediction", level=0.8 )
+n <- length(fit.obj$fitted.values)
+bias.correction <- (summary(fit.obj)$sigma^2 * ((n-2)/n)) / 2
+pt.fc <- exp(pt.fc.raw + bias.correction) # convert back from log, including bias correction
+# bias correction as per Sprugel (1983)
+```
+
+### Sibling Regressions: Kalman Filter
+
+These sibling regressions with time varying parameters are implemented using custom code provided by Carrie Holt (DFO). This code was originally developed by Bryce MacGregror (2001), then adapted by Brian Pyper, Brigitte Dorner and Carrie Holt (2002-2018). For further inquires contact Carrie Holt: carrie.holt@dfo-mpo.gc.ca
+
+#### Model Fit
+
+Details to be included
+
+
+
+#### Point Forecast and 80% Intervals
+
+Details to be included
+
+
+### ARIMA Model
+
+using functions from the *{forecast}* package.
+
+#### Model Fit
+
+```
+if(settings$BoxCox){lambda.use <- forecast::BoxCox.lambda(model.data, method="guerrero") }
+if(!settings$BoxCox){lambda.use <- NULL }
+model.fit <- forecast::auto.arima(model.data, allowmean=TRUE, allowdrift=FALSE, lambda=lambda.use)
+```
 
 
 
 
 #### Point Forecast and 80% Intervals
 
-For SibRegSimple
 ```
-pt.fc <- predict.lm(fit.obj,newdata = data, interval= "prediction", level=0.8 )
+if(settings$BoxCox){lambda.use <- forecast::BoxCox.lambda(data, method="guerrero") }
+if(!settings$BoxCox){lambda.use <- NULL }
+fc.out <- forecast::forecast(fit.obj, h=1,lambda=lambda.use,biasadj=TRUE,level=80)
+pt.fc <-  as.numeric(c(fc.out$mean,fc.out$lower, fc.out$upper))
 ```
+
+
+
+### Time Series Models: ARIMA and Exponential Smoothing
+
+using functions from the *{forecast}* package.
+
+#### Model Fit
+
+```
+Both Models
+if(settings$BoxCox){lambda.use <- forecast::BoxCox.lambda(model.data, method="guerrero") }
+if(!settings$BoxCox){lambda.use <- NULL }
+
+TimeSeries Arima
+model.fit <- forecast::auto.arima(model.data, allowmean=TRUE, allowdrift=FALSE, lambda=lambda.use)
+
+TimeSeriesExpSmooth
+model.fit <- forecast::ets(model.data, model="ZZZ", lambda=lambda.use)
+```
+
+
+
+
+#### Point Forecast and 80% Intervals
+
+```
+Both Models
+if(settings$BoxCox){lambda.use <- forecast::BoxCox.lambda(data, method="guerrero") }
+if(!settings$BoxCox){lambda.use <- NULL }
+fc.out <- forecast::forecast(fit.obj, h=1,lambda=lambda.use,biasadj=TRUE,level=80)
+pt.fc <-  as.numeric(c(fc.out$mean,fc.out$lower, fc.out$upper))
+```
+
+
