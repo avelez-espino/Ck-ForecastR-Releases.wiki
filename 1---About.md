@@ -6,7 +6,7 @@ Vélez-Espino, L.A., Parken, C.K., Clemons, E.R., Peterson, R., and Ryding, K. 2
 
 **Final Report**
 
-Vélez-Espino, L.A., Parken, C.K., Clemons, E.R., Peterson, R., Ryding, K., Folkes, M., and Pestal, G. (In Prep). ForecastR: tools to automate procedures for forecasting of salmonid terminal run and escapement. Final Report submitted to the Southern Boundary Restoration and Enhancement Fund, Pacific Salmon Commission, Vancouver BC.
+Vélez-Espino, L.A., Parken, C.K., Clemons, E.R., Peterson, R., Ryding, K., Folkes, M., and Pestal, G. 2019. ForecastR: tools to automate forecasting procedures for salmonid terminal run and escapement. Final Report submitted to the Southern Boundary Restoration and Enhancement Fund, Pacific Salmon Commission, Vancouver BC.
 [Available Online](https://www.psc.org/publications/fund-backgrounders-final-reports/#453-information-1501025108)
 
 ### Project Overview
@@ -20,11 +20,10 @@ The current phase of the ForecastR project produced the *forecastR_phase4* relea
 ### Timelines
 * Project Start: April 1, 2018
 * Project Completion: March 30, 2019
-* First forecastR Release: February 15, 2019
-
+* First ForecastR Prototype Release: September 20, 2018
 
 ### Contributors
-* Antonio Velez-Espino:Fisheries and Oceans Canada, Pacific Biological Station, Nanaimo BC 
+* Antonio Velez-Espino: Fisheries and Oceans Canada, Pacific Biological Station, Nanaimo BC 
 * Charles K. Parken: Fisheries and Oceans Canada, Kamloops BC
 * Ethan Clemons: Oregon Department of Fish and Wildlife, Newport, OR
 * Randy Peterson: Alaska Department of Fish and Game, Juneau, AK
