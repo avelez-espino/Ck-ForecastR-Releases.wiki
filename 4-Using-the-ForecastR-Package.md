@@ -9,7 +9,7 @@
 |Function |	What it does|
 | -- | -- |
 |prepData()	| convert a raw data file to the list object used by *ForecastR* |
-|fitModel()	| fit a specified model (e.g. SibRegSimple, TimeSeriesArima, etc.(|
+|fitModel()	| fit a specified model (e.g. SibRegSimple, TimeSeriesArima, etc.)|
 |calcFC()	| using the model fit from *fitModel*, calculate a forecast|
 |multiFC()	| apply *fitModel()* and *calcFC()* using a list of alternative models |
 |rankModels()	| do model ranking using the output of *multiFC()* |
