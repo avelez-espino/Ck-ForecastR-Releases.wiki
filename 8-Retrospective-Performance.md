@@ -52,5 +52,5 @@ Note: Another approach is to get residuals from a *jackknife* test (i.e. drop a 
    * *$retro.pm.bal*: balanced output, using the same retrospective years for all age classes and the total.
 
 
-
+![Illustration of alternative retrospective PM](https://www.dropbox.com/s/a5fm7uxiey531rk/RetroPM.png?dl=0)
 
