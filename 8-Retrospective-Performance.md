@@ -51,6 +51,6 @@ Note: Another approach is to get residuals from a *jackknife* test (i.e. drop a 
    * *$retro.pm.all.varyrs*: for each age class, use as many retrospective years as possible (i.e more for younger ages), *but vary the number of years used to fit the model* (e.g. use data up to 2005 to predict 2006 for each age class, regardless of how many obs are available to fit the model.
    * *$retro.pm.bal*: balanced output, using the same retrospective years for all age classes and the total.
 
-**Include an Illustration**
+
 
 
