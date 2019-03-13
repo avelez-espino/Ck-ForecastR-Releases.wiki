@@ -2,7 +2,12 @@
 * Uses one of the performance measures, or some aggregate index
 * Done by age class, or for the total forecast.
 * 3 basic options:
-   * choose best performing model by age, then add the forecasts (Total_SumBestByAge)
+   * Choose best performing model by age, then add the forecasts (Total_SumBestByAge)
+       * This option take the residuals for each age class, calculates the performance measures for each age class, 
+         and calculates the rank for each age class
+       * Then it selects the best model for each age class based on the average rank for that age class across the 
+         alternative performance measures
+       * Lastly, the best forecast for each age class are added up
    * choose the single model with the best performing total forecast (Total_FC)
    * choose the single model with the best performance across age classes (Sum_CumulRank)
 
