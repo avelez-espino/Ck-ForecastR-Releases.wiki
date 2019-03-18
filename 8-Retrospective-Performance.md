@@ -48,7 +48,7 @@ Note: Another approach is to get residuals from a *jackknife* test (i.e. drop a 
 ### Retrospective Performance
 * Output from the module *doRetro()* includes three summary tables with performance measures from the dynamic retrospective:
    * *$retro.pm.all.constantyrs*: Use all the retrospective years that have the min.yrs data for the youngest age.
-   * *$retro.pm.all.varyrs*: for each age class, vary the number of retrospective years used (i.e more for younger ages), *but keep the number of years used to fit the model the same (e.g. for each age class, calculate the first retrospective FC for the 16th yr).
+   * *$retro.pm.all.varyrs*: for each age class, vary the number of retrospective years used (i.e more for younger ages), but keep the number of years used to fit the model the same (e.g. for each age class, calculate the first retrospective FC for the 16th yr).
    * *$retro.pm.bal*: balanced output, using the same retrospective years for all age classes and the total. Another way of thinking about this: Use all the retrospective years that have the min.yrs data for the oldest age (and the total).
 
 *Note that options 1 and 2 will always be the same for the youngest age, and options 2 and 3 will always be the same for the oldest age and the total. Also note that the total performance measure is based on the "total residuals =  Total FC - Total Obs", with both the Total FC and the Total Obs being simply the sum of the age-specific values.*
